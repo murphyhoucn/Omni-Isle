@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+[下载 v0.1.1](https://github.com/murphyhoucn/omni-isle/releases/tag/v0.1.1) · [发布说明与升级指南](docs/releases/v0.1.1.md) · [更新日志](CHANGELOG.md)
+
 OmniIsle 是一个 Windows 桌面工具，可通过右键菜单运行个人脚本，并在 Dynamic Island 风格的悬浮面板中显示运行状态。
 
 ## 功能特性
@@ -19,7 +21,7 @@ OmniIsle 是一个 Windows 桌面工具，可通过右键菜单运行个人脚�
 
 ### 1. 安装与启动
 
-- 运行安装包：`OmniIsle_0.1.0_x64-setup.exe` 或 `OmniIsle_0.1.0_x64_en-US.msi`
+- 运行安装包：`OmniIsle_0.1.1_x64-setup.exe` 或 `OmniIsle_0.1.1_x64_en-US.msi`
 - 从开始菜单启动 `OmniIsle`（或直接运行 `omniisle.exe`）
 
 ### 2. 基本使用流程
@@ -45,7 +47,9 @@ OmniIsle 是一个 Windows 桌面工具，可通过右键菜单运行个人脚�
 
 - Windows 11 中右键项可能显示在 `显示更多选项` 下
 - 右键菜单范围仅为当前用户（`HKCU`）
+- 菜单会同时注册到文件、文件夹、文件夹空白处与桌面空白处
 - 如果右键入口缺失，打开 OmniIsle 后重新关闭再开启一次右键集成
+- 修改数据目录时会复制 `scripts/`、`logs/`、`env_config.json` 与 `scripts_config.json`；`scripts/` 或配置文件复制失败会放弃切换，`logs/` 仅尽力复制
 
 ## 技术栈
 
@@ -59,7 +63,7 @@ OmniIsle 是一个 Windows 桌面工具，可通过右键菜单运行个人脚�
 
 ```powershell
 cd omniisle-tauri
-npm install
+npm ci
 npm run tauri:dev
 ```
 
@@ -67,7 +71,7 @@ npm run tauri:dev
 
 ```powershell
 cd omniisle-tauri
-npm install
+npm ci
 npm run tauri:build
 ```
 
@@ -99,32 +103,51 @@ python tools/windows/context_menu_registry.py uninstall
 
 ```text
 OmniIsle/
-├─ dev-configs/
+├─ dev-configs/                 # 开发期种子配置（不再随安装包分发）
 │  ├─ app_jsons.json
 │  ├─ env_configs.json
-│  ├─ logs/
 │  ├─ scripts_configs.json
-│  ├─ tmp/
-│  └─ scripts/
-│     └─ hello.py
+│  ├─ scripts/
+│  ├─ logs/
+│  └─ tmp/
 ├─ omniisle-tauri/
 │  ├─ src/
 │  │  ├─ App.tsx
+│  │  ├─ appConfig.ts
+│  │  ├─ types.ts
+│  │  ├─ lib/
+│  │  │  └─ api.ts
+│  │  ├─ components/
+│  │  │  ├─ RuntimePanel.tsx
+│  │  │  └─ SettingsPanel.tsx
 │  │  ├─ App.css
 │  │  └─ index.css
-│  ├─ dist/
 │  ├─ public/
 │  └─ src-tauri/
-│     ├─ capabilities/
 │     ├─ src/
 │     │  ├─ main.rs
-│     │  └─ lib.rs
+│     │  ├─ lib.rs
+│     │  ├─ commands.rs
+│     │  ├─ runner.rs
+│     │  ├─ paths.rs
+│     │  ├─ config.rs
+│     │  ├─ catalog.rs
+│     │  ├─ registry.rs
+│     │  ├─ window.rs
+│     │  ├─ startup.rs
+│     │  ├─ logging.rs
+│     │  ├─ java.rs
+│     │  ├─ shell.rs
+│     │  └─ util.rs
+│     ├─ capabilities/
 │     ├─ icons/
 │     ├─ Cargo.toml
 │     ├─ Cargo.lock
 │     └─ tauri.conf.json
 ├─ release/
-│  └─ setup.exe
+│  ├─ OmniIsle_0.1.1_x64-setup.exe
+│  ├─ OmniIsle_0.1.1_x64.exe
+│  └─ OmniIsle_0.1.1_x64_en-US.msi
 ├─ tools/
 │  ├─ dev/
 │  │  └─ setup-dev-template.ps1

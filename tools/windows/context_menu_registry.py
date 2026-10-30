@@ -46,6 +46,18 @@ ROOTS = (
         base_path=r"Software\Classes\Directory\shell\OmniIsle",
         target_placeholder="%1",
     ),
+    RegistryRoot(
+        name="directory-background",
+        hive=winreg.HKEY_CURRENT_USER,
+        base_path=r"Software\Classes\Directory\Background\shell\OmniIsle",
+        target_placeholder="%V",
+    ),
+    RegistryRoot(
+        name="desktop-background",
+        hive=winreg.HKEY_CURRENT_USER,
+        base_path=r"Software\Classes\DesktopBackground\Shell\OmniIsle",
+        target_placeholder="%V",
+    ),
 )
 
 

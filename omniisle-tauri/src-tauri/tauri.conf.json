@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "OmniIsle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.omniisle.omniisle",
   "build": {
     "frontendDist": "../dist",
@@ -15,6 +15,7 @@
         "title": "OmniIsle",
         "width": 700,
         "height": 520,
+        "visible": false,
         "resizable": false,
         "decorations": false,
         "transparent": true,
@@ -31,9 +32,6 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "resources": [
-      "../../dev-configs"
-    ],
     "windows": {
       "nsis": {
         "installerIcon": "icons/icon.ico"

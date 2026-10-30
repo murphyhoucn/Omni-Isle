@@ -1,8 +1,7 @@
 {
   "system_integration": {
     "auto_start_enabled": false,
-    "context_menu_enabled": true,
-    "user_data_path": "C:\\Users\\cosmi\\AppData\\Local\\OmniIsle"
+    "context_menu_enabled": false
   },
-  "idle_hide_seconds": 30
+  "idle_hide_seconds": 60
 }

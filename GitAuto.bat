@@ -6,8 +6,8 @@ for /f "tokens=*" %%a in ('git config --global --get user.name') do set GITHUB_U
 if not defined GITHUB_USER set GITHUB_USER=UnknownUser
 
 :: 获取当前系统时间并调整格式 (YYYY-MM-DD HH:MM)
-for /f "tokens=2 delims==" %%a in ('wmic os get localdatetime /value') do set dt=%%a
-set SHORT_TIME=%dt:~0,4%-%dt:~4,2%-%dt:~6,2% %dt:~8,2%:%dt:~10,2%
+:: Use PowerShell instead of wmic, which is removed from recent Windows 11 builds.
+for /f "usebackq tokens=*" %%a in (`powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm'"`) do set "SHORT_TIME=%%a"
 
 :: 执行 Git 命令
 echo Running git status...

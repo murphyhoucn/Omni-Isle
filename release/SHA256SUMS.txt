@@ -1,0 +1,3 @@
+8ac0f0b5057ec12ca408f302197449069c3b24a8ea5cc225bcd2776ac5abc9fc  OmniIsle_0.1.1_x64_en-US.msi
+dd2a4d7553756000189e3a61eada3ea8fafb68c9c2ad6ee1901a2528bb777ad2  OmniIsle_0.1.1_x64-setup.exe
+9a5f6daaba28bea76ce9f9b06e6e956c7d7f38b607df368fa8d3b07c9673eb07  OmniIsle_0.1.1_x64.exe

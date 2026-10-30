@@ -3,6 +3,18 @@
     {
       "name": "PYTHON",
       "executable_path": ""
+    },
+    {
+      "name": "NODE",
+      "executable_path": ""
+    },
+    {
+      "name": "GCC/G++",
+      "executable_path": ""
+    },
+    {
+      "name": "JAVA",
+      "executable_path": ""
     }
   ]
 }
